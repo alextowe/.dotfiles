@@ -324,15 +324,17 @@ for_window [app_id="chromium" title="(?i)incognito"] move to workspace $ws6
 # Window colors:
 #
 set $white #ffffff
-set $background #222222
-set $focused #2F3640
-set $unfocused #3B3B3B
-set $unfocused_text #BABABA
+set $background #181818
+set $focused #30343b
+set $unfocused #242424
+set $unfocused_text #A0A0A0
+set $accent #5E5E5E
 
-# class 			    border      bg          text            indicator
-client.focused          $focused    $focused    $white          $white
-client.focused_inactive $unfocused  $unfocused  $unfocused_text	
-client.unfocused        $unfocused  $unfocused  $unfocused_text	
+# class                    border      bg          text            indicator
+client.focused              $accent     $focused    $white          $accent
+client.focused_inactive     $unfocused  $background $unfocused_text $unfocused
+client.unfocused            $unfocused  $background $unfocused_text $unfocused
+client.urgent               #D16D6D     $background $white          #D16D6D
 
 #
 # Status Bar:
@@ -340,25 +342,22 @@ client.unfocused        $unfocused  $unfocused  $unfocused_text
 bar {
     position top
 
-    # When the status_command prints a new line to stdout, swaybar updates.
-    # The default just shows the current date and time.
-    status_command while date +'%d %b %Y  %X'; do sleep 1; done
+    status_command while date +'%m/%d/%Y %H:%M:%S'; do sleep 1; done
 
     strip_workspace_numbers yes
-    
+
     colors {
         statusline $white
-        background $background
-	
-        # class             border      bg          text
-        focused_workspace   $focused    $focused    $white
-        active_workspace    $unfocused  $unfocused  $unfocused_text	
-        inactive_workspace  $unfocused  $unfocused  $unfocused_text	
-        binding_mode        $background $background $white 
+        background #111111
+
+        focused_workspace   $accent     $focused    $white
+        active_workspace    $unfocused  $background $unfocused_text
+        inactive_workspace  $unfocused  $background $unfocused_text
+        binding_mode        $background $background $white
     }
 }
 
-# Dark theme for GTK applications
+# GTK dark theme
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 
