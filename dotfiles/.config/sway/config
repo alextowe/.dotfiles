@@ -39,7 +39,7 @@ workspace_layout tabbed
     set $ws4 "4:secondary"
     set $ws5 "5:dolphin"
     set $ws6 "6:private"
-    set $ws7 "7:"
+    set $ws7 "7:config"
     set $ws8 "8:"
     set $ws9 "9:"
     set $ws10 "10:"
@@ -110,10 +110,10 @@ workspace_layout tabbed
     bindsym $mod+Return exec $term
     
     # Browser
-    bindsym $mod+b exec $browser --app-id="home"
+    bindsym $mod+b exec $browser
 
     # Incognito browser
-    bindsym $mod+p exec $browser --incognito --app-id="incognito"
+    bindsym $mod+p exec $browser --incognito
 
     # VSCode
     bindsym $mod+x exec $ide
@@ -342,7 +342,7 @@ bar {
 
     # When the status_command prints a new line to stdout, swaybar updates.
     # The default just shows the current date and time.
-    status_command while date +'%Y-%m-%d %X'; do sleep 1; done
+    status_command while date +'%d %b %Y  %X'; do sleep 1; done
 
     strip_workspace_numbers yes
     
@@ -358,6 +358,11 @@ bar {
     }
 }
 
+# Dark theme for GTK applications
+exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+
+# Include config directories
 include /etc/sway/config.d/*
 include ~/.config/sway/config.d/*
 include ~/.config/sway/local.d/*
